@@ -1,16 +1,20 @@
-import { useQuery } from "@tanstack/react-query"
-import get  from "../services/personagens"
+import Card from "../components/card"
+import { usePersons } from "../hooks/usePersons"
 
-export default function Teste (){
-    const {isLoading, error, data} = useQuery({queryKey:["PrimeiraQuery"], 
-        queryFn: get
-    })
-    if(isLoading){return "Carregando"}
-    if (error){console.log(error)}
-    console.log(data)
-    return(
+export default function Teste() {
+    /*     const {data: persons} = useQuery({queryKey:["PrimeiraQuery"], 
+            queryFn: get
+        }) */
+    const { data: persons } = usePersons()
+
+    console.log(persons)
+    return (
         <div>
-            <p>Texto</p>
+            {
+                persons.data.map((person) => (
+                    <Card props={person} />
+                ))
+            }
         </div>
     )
 }
